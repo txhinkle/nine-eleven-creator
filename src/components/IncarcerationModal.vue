@@ -156,11 +156,22 @@ const cancelFacility = function () {
 						</label>
 						<label>
 							<span>FacilityRecordStatus</span>
-							<input 
+							<!-- <input 
 								type="text"
 								v-model="currentFacilityLoop.FacilityRecordStatus"
-							/>
+							/> -->
+							<select
+							v-model="currentFacilityLoop.FacilityRecordStatus"
+							required
+						>
+							<option
+								v-for="(option, index) in incarcerationStatusOptions.labels"
+								:key="index"
+								:value="incarcerationStatusOptions.values[index]"
+							>{{ incarcerationStatusOptions.labels[index] }}</option>
+						</select>
 						</label>
+						
 						<input type="submit" @click="confirmFacilityLoop" value="Confirm Facility" style="margin-bottom: 10px;"/>
 						<button @click="cancelFacility">Cancel</button>
 					</form>
